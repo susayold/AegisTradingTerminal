@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-trading-terminal"
+version = "0.1.0"
+description = "Explainable FX forward fair-value and risk decision terminal"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14",
+  "fastapi>=0.115",
+  "feedparser>=6.0",
+  "httpx>=0.28",
+  "numpy>=2.2",
+  "openpyxl>=3.1",
+  "pandas>=2.2",
+  "pydantic>=2.10",
+  "pydantic-settings>=2.7",
+  "python-dateutil>=2.9",
+  "python-multipart>=0.0.20",
+  "reportlab>=4.2",
+  "sqlalchemy>=2.0",
+  "uvicorn[standard]>=0.34",
+]
+
+[project.optional-dependencies]
+dev = [
+  "hypothesis>=6.120",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "pytest-cov>=6.0",
+  "pypdf>=5.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["packages/aegis_domain", "services/api"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+pythonpath = ["packages/aegis_domain", "services/api"]
+
+[tool.coverage.run]
+branch = true
+source = ["aegis_domain", "app"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

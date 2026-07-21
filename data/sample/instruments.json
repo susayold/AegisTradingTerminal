@@ -1,0 +1,46 @@
+[
+  {
+    "pair": "USD/VND",
+    "base_currency": "USD",
+    "quote_currency": "VND",
+    "validated": true,
+    "spot_lag": 2,
+    "day_count": "ACT/365F",
+    "compounding": "SIMPLE",
+    "business_day_convention": "MODIFIED_FOLLOWING",
+    "calendar_names": ["USNY", "VNHO"],
+    "base_curve_id": "USD-SOFR-OIS",
+    "quote_curve_id": "VND-LOCAL-DF",
+    "default_settlement_type": "NDF",
+    "fixing_source": "VND FX (VND02)",
+    "settlement_currency": "USD"
+  },
+  {
+    "pair": "EUR/USD",
+    "base_currency": "EUR",
+    "quote_currency": "USD",
+    "validated": true,
+    "spot_lag": 2,
+    "day_count": "ACT/360",
+    "compounding": "SIMPLE",
+    "business_day_convention": "MODIFIED_FOLLOWING",
+    "calendar_names": ["EUTA", "USNY"],
+    "base_curve_id": "EUR-ESTR-OIS",
+    "quote_curve_id": "USD-SOFR-OIS",
+    "default_settlement_type": "DELIVERABLE"
+  },
+  {
+    "pair": "USD/JPY",
+    "base_currency": "USD",
+    "quote_currency": "JPY",
+    "validated": true,
+    "spot_lag": 2,
+    "day_count": "ACT/365F",
+    "compounding": "SIMPLE",
+    "business_day_convention": "MODIFIED_FOLLOWING",
+    "calendar_names": ["USNY", "JPTO"],
+    "base_curve_id": "USD-SOFR-OIS",
+    "quote_curve_id": "JPY-TONA-OIS",
+    "default_settlement_type": "DELIVERABLE"
+  }
+]

@@ -1,0 +1,4 @@
+pair,tenor,settlement_type,spot_bid,spot_ask,forward_bid,forward_ask,base_discount_factor,quote_discount_factor,basis_bps,liquidity_bps,dispersion_bps,direction,source_kind,source_name,observed_at,effective_at,ingested_at,expires_at
+USD/VND,3M,NDF,24990,25010,25060,25080,0.99255583,0.98765432,0,2.5,4.0,LONG_BASE,SYNTHETIC,Aegis synthetic learning set,2026-07-20T12:00:00Z,2026-07-20T12:00:00Z,2026-07-20T12:00:05Z,2026-07-20T23:59:59Z
+EUR/USD,6M,DELIVERABLE,1.0848,1.0852,1.0890,1.0894,0.99009901,0.98039216,0,1.2,1.5,LONG_BASE,SYNTHETIC,Aegis synthetic learning set,2026-07-20T12:00:00Z,2026-07-20T12:00:00Z,2026-07-20T12:00:05Z,2026-07-20T23:59:59Z
+USD/JPY,3M,DELIVERABLE,155.95,156.05,155.28,155.38,0.99255583,0.99875156,0,1.8,2.0,SHORT_BASE,SYNTHETIC,Aegis synthetic learning set,2026-07-20T12:00:00Z,2026-07-20T12:00:00Z,2026-07-20T12:00:05Z,2026-07-20T23:59:59Z
