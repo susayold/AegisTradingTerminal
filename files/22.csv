@@ -1,0 +1,4 @@
+pair,direction,notional_base,spot,counterparty,venue,tenor,settlement_type,worst_stress_loss_quote,source_kind
+USD/VND,LONG_BASE,100000,25000,Sample Bank A,OTC-HANOI,3M,NDF,125000000,SYNTHETIC
+EUR/USD,SHORT_BASE,50000,1.085,Sample Bank B,OTC-LONDON,6M,DELIVERABLE,4500,SYNTHETIC
+USD/JPY,LONG_BASE,75000,156.00,Sample Bank A,OTC-TOKYO,3M,DELIVERABLE,850000,SYNTHETIC
