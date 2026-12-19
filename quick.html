@@ -23,4 +23,20 @@ let [s,u,v,t,b]=Array.from(f.querySelectorAll('input'),i=>+i.value),calc=k=>s*u/
 el('price').textContent=fmt(a[2]);el('delta').textContent=fmt(a[2]-s);
 let y=z=>200-150*(z-a[0])/(a[4]-a[0]);
 el('chart').innerHTML='<svg viewBox="0 0 600 260" role="img" aria-label="Giá kỳ hạn theo thay đổi basis"><polyline fill="none" stroke="var(--accent)" stroke-width="3" points="'+a.map((z,i)=>[70+i*115,y(z)]).join(' ')+'"/>'+a.map((z,i)=>`<g transform="translate(${70+i*115},0)" fill="currentColor" text-anchor="middle"><path d="M0 30V220" stroke="var(--line)"/><circle cy="${y(z)}" r="${i===2?8:4}" fill="var(--accent)"/><text y="${y(z)-16}">${fmt(z)}</text><text y="248">${i*25-50} bp</text></g>`).join('')+'</svg>'}
-f.oninput=draw;f.onreset=()=>setTimeout(draw);f.onsubmit=e=>e.preventDefault();draw()</script></html>
+f.oninput=draw;f.onreset=()=>setTimeout(draw);f.onsubmit=e=>e.preventDefault();draw()</script>
+<style>
+[data-author-profile]{box-sizing:border-box;clear:both;position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:100vw;margin:0 auto;padding:22px 16px;gap:8px 22px;border-top:1px solid #cbd9dd;color:#17374b;background:#f5f8fa;font:500 14px/1.6 'Segoe UI',Arial,sans-serif;letter-spacing:normal;text-transform:none;text-align:center}
+[data-author-profile] strong{font:700 16px/1.5 'Segoe UI',Arial,sans-serif;color:#17374b}
+[data-author-profile] a{display:inline-block;font:600 14px/1.6 'Segoe UI',Arial,sans-serif;color:#12635f;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8aafab;overflow-wrap:anywhere}
+[data-author-profile] a:hover,[data-author-profile] a:focus-visible{color:#773918;text-decoration-color:currentColor}
+@media(max-width:620px){[data-author-profile] strong,[data-author-profile] a:first-of-type{flex-basis:100%}}
+@media print{[data-author-profile]{display:none}}
+</style>
+<div data-author-profile="" data-i18n-ignore="" role="contentinfo" aria-label="Nguyễn Phạm Khôi Nguyên">
+<strong>Nguyễn Phạm Khôi Nguyên</strong>
+<a href="mailto:nguyen28052005@gmail.com" rel="noopener noreferrer">nguyen28052005@gmail.com</a>
+<a href="https://www.linkedin.com/in/nguy%E1%BB%85n-ph%E1%BA%A1m-kh%C3%B4i-nguy%C3%AAn-67964b404/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+<a href="https://github.com/susayold" rel="noopener noreferrer" target="_blank">GitHub</a>
+<a href="https://susayold.github.io/financial-risk-analytics-portfolio/" rel="noopener noreferrer" target="_blank">Portfolio</a>
+</div>
+</html>
