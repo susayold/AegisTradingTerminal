@@ -1,0 +1,147 @@
+{
+  "Positions": [
+    {
+      "Positions[Contract]": "USD/VND 3M Buy",
+      "[Gross USD]": 100000,
+      "[Stress USD]": 5000,
+      "[Delta 1% USD]": 992.55583,
+      "[Basis 1bp USD]": 2.501816087412758,
+      "[Danh nghĩa gộp / USD]": 100000,
+      "[Lỗ lớn nhất một vị thế / USD]": 5000,
+      "[Delta gộp tuyệt đối / USD]": 992.55583,
+      "[Basis +1 bp / USD]": 2.501816087412758
+    },
+    {
+      "Positions[Contract]": "EUR/USD 6M Sell",
+      "[Gross USD]": 54250,
+      "[Stress USD]": 4500,
+      "[Delta 1% USD]": -537.128712925,
+      "[Basis 1bp USD]": -2.707785597808758,
+      "[Danh nghĩa gộp / USD]": 54250,
+      "[Lỗ lớn nhất một vị thế / USD]": 4500,
+      "[Delta gộp tuyệt đối / USD]": 537.128712925,
+      "[Basis +1 bp / USD]": -2.707785597808758
+    },
+    {
+      "Positions[Contract]": "USD/JPY 3M Buy",
+      "[Gross USD]": 75000,
+      "[Stress USD]": 5448.717948717948,
+      "[Delta 1% USD]": 744.4168725,
+      "[Basis 1bp USD]": 1.876362065559568,
+      "[Danh nghĩa gộp / USD]": 75000,
+      "[Lỗ lớn nhất một vị thế / USD]": 5448.717948717948,
+      "[Delta gộp tuyệt đối / USD]": 744.4168725,
+      "[Basis +1 bp / USD]": 1.876362065559568
+    }
+  ],
+  "Quotes": [
+    {
+      "Quotes[Contract]": "USD/VND 3M Buy",
+      "[Edge bps]": 17.54073799556444,
+      "[Spread bps]": 7.977662544874352,
+      "[PV USD]": 174.1016176,
+      "[Fair rate]": 25124.069471999068,
+      "[Entry rate]": 25080,
+      "[Số hợp đồng]": 1,
+      "[Edge trung bình / bp]": 17.54073799556444,
+      "[Spread lớn nhất / bp]": 7.977662544874352,
+      "[Tổng PV / USD]": 174.1016176
+    },
+    {
+      "Quotes[Contract]": "EUR/USD 6M Sell",
+      "[Edge bps]": -61.534260326565466,
+      "[Spread bps]": 3.672420124862284,
+      "[PV USD]": -330.5181805,
+      "[Fair rate]": 1.095742570860624,
+      "[Entry rate]": 1.089,
+      "[Số hợp đồng]": 1,
+      "[Edge trung bình / bp]": -61.534260326565466,
+      "[Spread lớn nhất / bp]": 3.672420124862284,
+      "[Tổng PV / USD]": -330.5181805
+    },
+    {
+      "Quotes[Contract]": "USD/JPY 3M Buy",
+      "[Edge bps]": -22.430302730265304,
+      "[Spread bps]": 6.437906392841048,
+      "[PV USD]": -166.9749580769231,
+      "[Fair rate]": 155.03225795211773,
+      "[Entry rate]": 155.38,
+      "[Số hợp đồng]": 1,
+      "[Edge trung bình / bp]": -22.430302730265304,
+      "[Spread lớn nhất / bp]": 6.437906392841048,
+      "[Tổng PV / USD]": -166.9749580769231
+    }
+  ],
+  "Shocks": [
+    {
+      "Shocks[Shock]": "01   -5%",
+      "[Change USD]": -5999.219947875001,
+      "[Loss USD]": 8684.8635125,
+      "[Gain USD]": 2685.643564625,
+      "[Kịch bản]": 1,
+      "[Đáy P&L / USD]": -5999.219947875001,
+      "[Đỉnh P&L / USD]": -5999.219947875001,
+      "[Lỗ gộp cao nhất / USD]": 8684.8635125
+    },
+    {
+      "Shocks[Shock]": "03   -3%",
+      "[Change USD]": -3599.5319687249994,
+      "[Loss USD]": 5210.9181075,
+      "[Gain USD]": 1611.386138775,
+      "[Kịch bản]": 1,
+      "[Đáy P&L / USD]": -3599.5319687249994,
+      "[Đỉnh P&L / USD]": -3599.5319687249994,
+      "[Lỗ gộp cao nhất / USD]": 5210.9181075
+    },
+    {
+      "Shocks[Shock]": "05   -1%",
+      "[Change USD]": -1199.843989575,
+      "[Loss USD]": 1736.9727025,
+      "[Gain USD]": 537.128712925,
+      "[Kịch bản]": 1,
+      "[Đáy P&L / USD]": -1199.843989575,
+      "[Đỉnh P&L / USD]": -1199.843989575,
+      "[Lỗ gộp cao nhất / USD]": 1736.9727025
+    },
+    {
+      "Shocks[Shock]": "06   +0%",
+      "[Change USD]": 0,
+      "[Loss USD]": 0,
+      "[Gain USD]": 0,
+      "[Kịch bản]": 1,
+      "[Đáy P&L / USD]": 0,
+      "[Đỉnh P&L / USD]": 0,
+      "[Lỗ gộp cao nhất / USD]": 0
+    },
+    {
+      "Shocks[Shock]": "07   +1%",
+      "[Change USD]": 1199.843989575,
+      "[Loss USD]": 537.128712925,
+      "[Gain USD]": 1736.9727025,
+      "[Kịch bản]": 1,
+      "[Đáy P&L / USD]": 1199.843989575,
+      "[Đỉnh P&L / USD]": 1199.843989575,
+      "[Lỗ gộp cao nhất / USD]": 537.128712925
+    },
+    {
+      "Shocks[Shock]": "09   +3%",
+      "[Change USD]": 3599.5319687249994,
+      "[Loss USD]": 1611.386138775,
+      "[Gain USD]": 5210.9181075,
+      "[Kịch bản]": 1,
+      "[Đáy P&L / USD]": 3599.5319687249994,
+      "[Đỉnh P&L / USD]": 3599.5319687249994,
+      "[Lỗ gộp cao nhất / USD]": 1611.386138775
+    },
+    {
+      "Shocks[Shock]": "11   +5%",
+      "[Change USD]": 5999.219947875001,
+      "[Loss USD]": 2685.643564625,
+      "[Gain USD]": 8684.8635125,
+      "[Kịch bản]": 1,
+      "[Đáy P&L / USD]": 5999.219947875001,
+      "[Đỉnh P&L / USD]": 5999.219947875001,
+      "[Lỗ gộp cao nhất / USD]": 2685.643564625
+    }
+  ]
+}

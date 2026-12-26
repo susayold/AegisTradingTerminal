@@ -1,0 +1,74 @@
+table Shocks
+
+	measure 'Change USD' = IF(HASONEVALUE(Shocks[Shock]),SUM('Shocks'[Input0]))
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Loss USD' = IF(HASONEVALUE(Shocks[Shock]),SUM('Shocks'[Input1]))
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Gain USD' = IF(HASONEVALUE(Shocks[Shock]),SUM('Shocks'[Input2]))
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Kịch bản' = DISTINCTCOUNT(Shocks[Shock])
+		formatString: 0
+
+	measure 'Đáy P&L / USD' = MINX(VALUES(Shocks[Shock]),[Change USD])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Đỉnh P&L / USD' = MAXX(VALUES(Shocks[Shock]),[Change USD])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Lỗ gộp cao nhất / USD' = MAXX(VALUES(Shocks[Shock]),[Loss USD])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	column Shock
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Shock
+
+	column Contract
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column Input0
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input0
+
+	column Input1
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input1
+
+	column Input2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input2
+
+	partition Shocks = m
+		mode: import
+		source =
+				#table(type table [Shock = text, Contract = text, Input0 = nullable number, Input1 = nullable number, Input2 = nullable number], {
+					{"01   -5%", "USD/VND 3M Buy", -4962.77915, 4962.77915, 0},
+					{"03   -3%", "USD/VND 3M Buy", -2977.66749, 2977.66749, 0},
+					{"05   -1%", "USD/VND 3M Buy", -992.55583, 992.55583, 0},
+					{"06   +0%", "USD/VND 3M Buy", 0, 0, 0},
+					{"07   +1%", "USD/VND 3M Buy", 992.55583, 0, 992.55583},
+					{"09   +3%", "USD/VND 3M Buy", 2977.66749, 0, 2977.66749},
+					{"11   +5%", "USD/VND 3M Buy", 4962.77915, 0, 4962.77915},
+					{"01   -5%", "EUR/USD 6M Sell", 2685.643564625, 0, 2685.643564625},
+					{"03   -3%", "EUR/USD 6M Sell", 1611.386138775, 0, 1611.386138775},
+					{"05   -1%", "EUR/USD 6M Sell", 537.128712925, 0, 537.128712925},
+					{"06   +0%", "EUR/USD 6M Sell", 0, 0, 0},
+					{"07   +1%", "EUR/USD 6M Sell", -537.128712925, 537.128712925, 0},
+					{"09   +3%", "EUR/USD 6M Sell", -1611.386138775, 1611.386138775, 0},
+					{"11   +5%", "EUR/USD 6M Sell", -2685.643564625, 2685.643564625, 0},
+					{"01   -5%", "USD/JPY 3M Buy", -3722.0843625, 3722.0843625, 0},
+					{"03   -3%", "USD/JPY 3M Buy", -2233.2506175, 2233.2506175, 0},
+					{"05   -1%", "USD/JPY 3M Buy", -744.4168725, 744.4168725, 0},
+					{"06   +0%", "USD/JPY 3M Buy", 0, 0, 0},
+					{"07   +1%", "USD/JPY 3M Buy", 744.4168725, 0, 744.4168725},
+					{"09   +3%", "USD/JPY 3M Buy", 2233.2506175, 0, 2233.2506175},
+					{"11   +5%", "USD/JPY 3M Buy", 3722.0843625, 0, 3722.0843625}
+				})

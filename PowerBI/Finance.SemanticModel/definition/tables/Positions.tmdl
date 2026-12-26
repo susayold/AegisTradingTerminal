@@ -1,0 +1,59 @@
+table Positions
+
+	measure 'Gross USD' = SUM('Positions'[Input0])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Stress USD' = SUM('Positions'[Input1])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Delta 1% USD' = SUM('Positions'[Input2])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Basis 1bp USD' = SUM('Positions'[Input3])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Danh nghĩa gộp / USD' = [Gross USD]
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Lỗ lớn nhất một vị thế / USD' = MAX(Positions[Input1])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Delta gộp tuyệt đối / USD' = SUMX(Positions,ABS(Positions[Input2]))
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Basis +1 bp / USD' = [Basis 1bp USD]
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	column Contract
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column Input0
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input0
+
+	column Input1
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input1
+
+	column Input2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input2
+
+	column Input3
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input3
+
+	partition Positions = m
+		mode: import
+		source =
+				#table(type table [Contract = text, Input0 = nullable number, Input1 = nullable number, Input2 = nullable number, Input3 = nullable number], {
+					{"USD/VND 3M Buy", 100000, 5000, 992.55583, 2.501816087412758},
+					{"EUR/USD 6M Sell", 54250, 4500, -537.128712925, -2.707785597808758},
+					{"USD/JPY 3M Buy", 75000, 5448.717948717948718, 744.4168725, 1.876362065559568}
+				})

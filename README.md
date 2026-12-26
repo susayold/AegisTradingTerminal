@@ -1,5 +1,7 @@
 # Aegis Trading Fair Value & Risk Terminal
 
+[Tải báo cáo Power BI](PowerBI-review.zip) · [Hướng dẫn và giả định](PowerBI/README.md) · [Kết quả kiểm tra DAX](PowerBI/desktop-results.json)
+
 Aegis là terminal hỗ trợ quyết định cho FX Forward và NDF. Ứng dụng so sánh giá thị trường với fair value dựa trên discount factors, đo executable edge sau chi phí, chạy stress/risk và lưu Decision Journal có thể replay.
 
 > Decision support, not investment advice. Aegis không kết nối broker, không gửi lệnh và không xuất BUY/SELL.

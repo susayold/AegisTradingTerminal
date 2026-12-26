@@ -1,0 +1,67 @@
+table Quotes
+
+	measure 'Edge bps' = AVERAGE('Quotes'[Input0])
+		formatString: 0.00
+
+	measure 'Spread bps' = AVERAGE('Quotes'[Input1])
+		formatString: 0.00
+
+	measure 'PV USD' = SUM('Quotes'[Input2])
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	measure 'Fair rate' = SELECTEDVALUE('Quotes'[Input3])
+		formatString: 0.00000
+
+	measure 'Entry rate' = SELECTEDVALUE('Quotes'[Input4])
+		formatString: 0.00000
+
+	measure 'Số hợp đồng' = COUNTROWS(Quotes)
+		formatString: 0
+
+	measure 'Edge trung bình / bp' = [Edge bps]
+		formatString: 0.00
+
+	measure 'Spread lớn nhất / bp' = MAX(Quotes[Input1])
+		formatString: 0.00
+
+	measure 'Tổng PV / USD' = [PV USD]
+		formatString: #,##0.00;(#,##0.00);0.00
+
+	column Contract
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column Input0
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input0
+
+	column Input1
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input1
+
+	column Input2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input2
+
+	column Input3
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input3
+
+	column Input4
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input4
+
+	partition Quotes = m
+		mode: import
+		source =
+				#table(type table [Contract = text, Input0 = nullable number, Input1 = nullable number, Input2 = nullable number, Input3 = nullable number, Input4 = nullable number], {
+					{"USD/VND 3M Buy", 17.540737995564441, 7.977662544874352, 174.1016176, 25124.069471999069472, 25080},
+					{"EUR/USD 6M Sell", -61.534260326565468, 3.672420124862284, -330.5181805, 1.095742570860624, 1.089},
+					{"USD/JPY 3M Buy", -22.430302730265303, 6.437906392841048, -166.974958076923077, 155.032257952117742, 155.38}
+				})
