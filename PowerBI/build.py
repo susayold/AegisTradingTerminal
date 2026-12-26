@@ -1,7 +1,12 @@
 from pathlib import Path
 import sys, json, math, hashlib, uuid, subprocess
 
-root=Path(__file__).resolve().parent
+import argparse
+
+source = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser()
+parser.add_argument('--output', type=Path, default=source)
+root = parser.parse_args().output
 db=root/'Finance.SemanticModel/definition'
 rr=root/'Finance.Report/definition'
 (db/'tables').mkdir(parents=True,exist_ok=True)
