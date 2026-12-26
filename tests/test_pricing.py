@@ -87,3 +87,14 @@ def test_forward_inversion_round_trip(spot, base_df, quote_df):
     forward = spot * base_df / quote_df
     inverse_forward = (Decimal("1") / spot) * quote_df / base_df
     assert abs(forward * inverse_forward - Decimal("1")) < Decimal("0.0000000001")
+
+
+@pytest.mark.parametrize("basis", [-100, 0, 100])
+@pytest.mark.parametrize("direction", [Direction.LONG_BASE, Direction.SHORT_BASE])
+def test_delta_matches_spot_repricing(contract, market, basis, direction):
+    contract = replace(contract, direction=direction)
+    market = replace(market, basis_bps=Decimal(basis))
+    up = replace(market, spot_bid=market.spot_bid + 1, spot_ask=market.spot_ask + 1)
+    base = price_fx_forward(contract, market)
+    change = price_fx_forward(contract, up).present_value_quote - base.present_value_quote
+    assert abs(base.sensitivities.fx_delta_quote_per_spot_unit - change) < Decimal("1e-14")

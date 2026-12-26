@@ -132,7 +132,8 @@ def price_fx_forward(
         settlement_currency = contract.ndf.settlement_currency
         if settlement_currency == contract.convention.base_currency:
             pv_settlement = pv_quote / fair
-    fx_delta = direction_sign * contract.notional_base * market.base_discount_factor
+    # Differentiate discounted PV with curves and basis held fixed.
+    fx_delta = direction_sign * contract.notional_base * market.quote_discount_factor * fair / market.spot_mid
     basis_bumped = fair * _exp_decimal(Decimal("0.0001") * years)
     basis_pv01 = direction_sign * contract.notional_base * market.quote_discount_factor * (basis_bumped - fair)
     pnl_attribution = PnlAttribution(
