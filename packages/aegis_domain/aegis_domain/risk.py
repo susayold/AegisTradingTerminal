@@ -119,10 +119,17 @@ def run_scenarios(
                     "quote_rate_bps": str(shock.quote_rate_bps),
                     "basis_bps": str(shock.basis_bps),
                     "spread_multiplier": str(shock.spread_multiplier),
+                    "slippage_bps": str(shock.slippage_bps),
                 },
             )
         )
     return tuple(results)
+
+
+def _spot_return_exposure_quote(contract: FxContractSpec, market: MarketDataSnapshot) -> Decimal:
+    """Signed quote-PV change per unit fractional spot return, curves/basis fixed."""
+    delta = price_fx_forward(contract, market).sensitivities.fx_delta_quote_per_spot_unit
+    return delta * market.spot_mid
 
 
 def historical_risk(
@@ -159,7 +166,7 @@ def historical_risk(
             worst_loss_quote=None,
             message="Số quan sát hữu hạn sau validation không đủ.",
         )
-    exposure = float(contract.direction.sign * contract.notional_base * market.spot_mid)
+    exposure = float(_spot_return_exposure_quote(contract, market))
     pnl = exposure * returns
     losses = -pnl
     var_value = max(0.0, float(np.quantile(losses, float(var_confidence), method="linear")))
@@ -186,10 +193,9 @@ def reverse_stress(
     limit_value = decimal(loss_limit_quote)
     if limit_value <= ZERO:
         raise ValueError("loss_limit_quote must be positive")
-    exposure = contract.notional_base * market.spot_mid
-    magnitude = limit_value / exposure
-    adverse_direction = "SPOT_DOWN" if contract.direction.sign > ZERO else "SPOT_UP"
-    signed_shock = -magnitude if adverse_direction == "SPOT_DOWN" else magnitude
+    exposure = _spot_return_exposure_quote(contract, market)
+    signed_shock = -limit_value / exposure
+    adverse_direction = "SPOT_DOWN" if signed_shock < ZERO else "SPOT_UP"
     return {
         "loss_limit_quote": str(limit_value),
         "required_spot_shock_pct": str(signed_shock * Decimal("100")),

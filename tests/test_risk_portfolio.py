@@ -4,6 +4,7 @@ from dataclasses import replace
 from decimal import Decimal
 
 from aegis_domain.models import Direction, SettlementType
+from aegis_domain.pricing import price_fx_forward
 from aegis_domain.portfolio import PositionExposure, aggregate_portfolio
 from aegis_domain.risk import ScenarioShock, historical_risk, reverse_stress, run_scenarios
 
@@ -55,3 +56,42 @@ def test_portfolio_has_no_unvalidated_diversification():
     assert result["diversification_credit_applied"] is False
     assert result["positions"] == 2
     assert Decimal(result["conservative_worst_stress_loss"]) == Decimal("10005000")
+
+
+def _spot_repriced_pnl(contract, market, fractional_return):
+    factor = Decimal("1") + fractional_return
+    bumped = replace(market, spot_bid=market.spot_bid * factor, spot_ask=market.spot_ask * factor)
+    return price_fx_forward(contract, bumped).present_value_quote - price_fx_forward(contract, market).present_value_quote
+
+
+def test_historical_losses_match_adverse_spot_repricing(contract, market):
+    market = replace(market, base_discount_factor=Decimal("0.95"), basis_bps=Decimal("80"))
+    for direction in (Direction.LONG_BASE, Direction.SHORT_BASE):
+        trade = replace(contract, direction=direction)
+        shock = -direction.sign * Decimal("0.01")
+        expected_loss = -_spot_repriced_pnl(trade, market, shock)
+        result = historical_risk(trade, market, [shock] * 250)
+        for loss in (result.var_quote, result.expected_shortfall_quote, result.worst_loss_quote):
+            assert loss is not None
+            assert abs(loss - expected_loss) < Decimal("0.000001")
+
+
+def test_reverse_stress_shock_reprices_to_requested_loss(contract, market):
+    market = replace(market, base_discount_factor=Decimal("0.95"), basis_bps=Decimal("-45"))
+    limit = Decimal("50000000")
+    for direction in (Direction.LONG_BASE, Direction.SHORT_BASE):
+        trade = replace(contract, direction=direction)
+        result = reverse_stress(trade, market, limit)
+        shock = Decimal(result["required_spot_shock_pct"]) / Decimal("100")
+        assert abs(_spot_repriced_pnl(trade, market, shock) + limit) < Decimal("0.000001")
+
+
+def test_scenario_evidence_distinguishes_slippage(contract, market):
+    plain, charged = run_scenarios(contract, market, [
+        ScenarioShock("same"),
+        ScenarioShock("same", slippage_bps=Decimal("15")),
+    ])
+    assert plain.shocks["slippage_bps"] == "0"
+    assert charged.shocks["slippage_bps"] == "15"
+    assert plain.market_pnl_change_quote == charged.market_pnl_change_quote
+    assert charged.liquidity_cost_quote > plain.liquidity_cost_quote
